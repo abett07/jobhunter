@@ -1,0 +1,361 @@
+# ============================================================
+# JobHunter AI — Configuration (Abett Reddy)
+# ============================================================
+# Updated with actual resume, F1 STEM OPT, qwen3:4b model
+# ============================================================
+
+# --- Your Profile ---
+profile:
+  first_name: "Abett"
+  last_name: "Reddy"
+  email: "abettreddycyber@gmail.com"
+  phone: "(972) 863-1968"
+  location: "Denton, TX 76201"
+  linkedin_url: "https://linkedin.com/in/abettreddy"  # UPDATE with your actual LinkedIn URL
+  github_url: "https://github.com/abettreddy"          # UPDATE with your actual GitHub URL
+  portfolio_url: ""  # UPDATE if you have one
+
+  summary: |
+    Early-career Incident Response Analyst with hands-on experience in incident response,
+    digital forensics, and SOC operations. Delivered Python log-parsing scripts that cut
+    investigation time and built SIEM rules that reduced false positives, showcasing strong
+    analytical and automation skills. Proficient with forensic tools, SIEM platforms, and
+    malware analysis. Ready to apply technical expertise to strengthen threat detection and
+    response for a dynamic security team.
+
+  years_experience: 2
+
+  education:
+    - degree: "Master of Science, Cybersecurity"
+      school: "University of North Texas"
+      graduation_year: 2024
+      gpa: "3.3"
+    - degree: "Bachelor of Science, Computer Science"
+      school: "JNTUH"
+      graduation_year: 2022
+      gpa: "3.4"
+
+  experience:
+    - title: "Incident Response Analyst"
+      company: "OKTA Inc."
+      start_date: "Jan 2025"
+      end_date: "Dec 2025"
+      highlights:
+        - "Supported incident response investigations using forensic tools like FTK Imager, EnCase, and Cellebrite to identify threats and assist in containment"
+        - "Assisted in malware analysis with tools such as IDA Pro, Ghidra, and Cuckoo Sandbox to understand malicious behavior"
+        - "Contributed to memory and disk forensics on endpoints to help uncover security incidents"
+        - "Developed Python scripts for log parsing and data analysis to improve investigation efficiency"
+        - "Helped create basic IR playbooks and documentation to support team processes and compliance"
+
+    - title: "SOC Analyst"
+      company: "Cloudchip Technologies Pvt Ltd."
+      start_date: "Jun 2022"
+      end_date: "Dec 2022"
+      highlights:
+        - "Monitored and investigated security alerts in Splunk, QRadar, CrowdStrike, and Microsoft Defender, identifying and containing multiple potential threats daily"
+        - "Performed initial triage of incidents by reviewing logs and enriching threat data with OSINT, accelerating incident response time"
+        - "Assisted in building SIEM rules to detect suspicious activity and reduce false positives"
+        - "Contributed to investigation reports and documentation using standardized templates"
+        - "Supported SOC workflows by managing alert escalation and providing basic remediation recommendations"
+
+  skills:
+    technical:
+      - "Incident Response"
+      - "Digital Forensics"
+      - "Malware Analysis"
+      - "SIEM (Splunk, QRadar)"
+      - "CrowdStrike Falcon"
+      - "Microsoft Defender"
+      - "Python"
+      - "PowerShell"
+      - "FTK Imager"
+      - "EnCase"
+      - "Magnet AXIOM"
+      - "IDA Pro"
+      - "Ghidra"
+      - "Vulnerability Scanning (Nessus, OpenVAS, Qualys)"
+      - "OSINT (Shodan, VirusTotal, Maltego)"
+      - "AWS"
+      - "Azure"
+      - "Snort"
+      - "Suricata"
+      - "Wireshark"
+      - "Nmap"
+      - "Metasploit"
+      - "NIST"
+      - "ISO 27001"
+      - "PCI DSS"
+      - "HIPAA"
+      - "FastAPI"
+      - "Streamlit"
+      - "ServiceNow"
+      - "Java"
+
+    soft:
+      - "Analytical Thinking"
+      - "Incident Triage"
+      - "Technical Documentation"
+      - "Problem Solving"
+      - "Team Collaboration"
+      - "Threat Intelligence"
+
+  certifications:
+    - name: "Certified Ethical Hacker (CEH)"
+      issuer: "EC-Council"
+      year: "2024"
+    - name: "Cisco Introduction to Cybersecurity"
+      issuer: "Cisco Networking Academy"
+      year: "2024"
+    - name: "Qualys EDR Certification"
+      issuer: "Qualys"
+      year: "2024"
+    - name: "CompTIA Security+"
+      issuer: "CompTIA"
+      year: "In Progress - Expected Dec 2025"
+
+  projects:
+    - name: "AI-Powered Cyber Deception & Incident Response System"
+      highlights:
+        - "Built a FastAPI application for phishing detection using BERT NLP and local LLMs for threat summarization"
+        - "Created a simulated Linux terminal environment to engage and log attacker behavior, mapped to MITRE ATT&CK"
+        - "Developed a Streamlit dashboard for session monitoring and risk scoring"
+    - name: "Proactive Monitoring & Threat Response Simulation"
+      highlights:
+        - "Designed a simulated SOC environment with Nessus and Splunk to monitor for OWASP Top 10 vulnerabilities"
+        - "Wrote Python scripts to automate patch verification in test systems"
+        - "Conducted simulated attacks (SQLi, XSS) to test detection rules"
+    - name: "Linux From Scratch for Penetration Testing"
+      highlights:
+        - "Built a custom Linux distro with 50+ security tools (Metasploit, Nmap, Burp Suite)"
+        - "Optimized configurations for performance and security using AppArmor and iptables"
+    - name: "IDS/IPS with Web Server on Raspberry Pi"
+      highlights:
+        - "Implemented Snort and Suricata for real-time network monitoring integrated with Apache/Nginx"
+        - "Added TLS, fail2ban, and automated scanning to enhance security"
+
+# --- Visa / Work Authorization ---
+visa:
+  status: "F1 STEM OPT"
+  require_sponsorship: true
+  # Keywords that indicate jobs you CAN'T apply to
+  # The system will auto-skip jobs containing these phrases
+  exclude_keywords:
+    - "security clearance required"
+    - "TS/SCI"
+    - "Top Secret"
+    - "Secret clearance"
+    - "must be a U.S. citizen"
+    - "US citizen only"
+    - "US citizenship required"
+    - "U.S. citizenship required"
+    - "citizens only"
+    - "no sponsorship"
+    - "will not sponsor"
+    - "cannot sponsor"
+    - "not able to sponsor"
+    - "without sponsorship"
+    - "green card required"
+    - "permanent resident required"
+    - "GC holders only"
+    - "public trust clearance"
+    - "DoD clearance"
+    - "government clearance"
+    - "active clearance"
+    - "eligibility for clearance"
+    - "must be clearable"
+    - "ITAR"
+    - "EAR"
+    - "W2 only"
+    - "W-2 only"
+    - "must reside in"
+    - "U.S. person"
+    - "US person"
+    - "polygraph"
+    - "export control"
+    - "no visa"
+  # Keywords that indicate jobs likely to accept OPT
+  boost_keywords:
+    - "visa sponsorship available"
+    - "sponsorship available"
+    - "will sponsor"
+    - "OPT"
+    - "CPT"
+    - "H1B"
+    - "EAD"
+    - "work authorization"
+    - "authorized to work"
+    - "equal opportunity"
+
+# --- Job Search Preferences ---
+job_search:
+  target_titles:
+    - "Cybersecurity Analyst"
+    - "SOC Analyst"
+    - "Incident Response Analyst"
+    - "Security Analyst"
+    - "Information Security Analyst"
+    - "Security Operations Analyst"
+    - "Junior Penetration Tester"
+    - "Threat Analyst"
+    - "Vulnerability Analyst"
+    - "Security Engineer"
+    - "Digital Forensics Analyst"
+    - "Malware Analyst"
+    - "Cyber Defense Analyst"
+    - "Application Security Analyst"
+
+  locations:
+    - "United States"
+    - "Remote"
+    - "Texas"
+
+  experience_levels:
+    - "Entry Level"
+    - "Junior"
+    - "Associate"
+    - "Mid Level"
+
+  salary:
+    minimum: 65000
+    preferred: 85000
+    currency: "USD"
+
+  job_types:
+    - "Full-time"
+    - "Contract"
+
+  # Companies known to sponsor H1B / accept OPT
+  priority_companies:
+    - "CrowdStrike"
+    - "Palo Alto Networks"
+    - "Microsoft"
+    - "Google"
+    - "Amazon"
+    - "Deloitte"
+    - "KPMG"
+    - "EY"
+    - "PwC"
+    - "Accenture"
+    - "IBM"
+    - "Cisco"
+    - "Okta"
+    - "SentinelOne"
+    - "Mandiant"
+    - "Recorded Future"
+    - "Fortinet"
+    - "Zscaler"
+    - "Splunk"
+    - "Rapid7"
+    - "Qualys"
+    - "Tenable"
+    - "Booz Allen Hamilton"
+    - "MITRE"
+
+  blacklist_companies:
+    - ""
+
+  boost_keywords:
+    - "incident response"
+    - "digital forensics"
+    - "malware analysis"
+    - "SIEM"
+    - "Splunk"
+    - "QRadar"
+    - "CrowdStrike"
+    - "SOC"
+    - "threat detection"
+    - "Python"
+    - "forensic"
+    - "DFIR"
+    - "threat hunting"
+
+  avoid_keywords:
+    - "10+ years required"
+    - "CISSP required"
+    - "clearance required"
+    - "US citizen only"
+    - "no sponsorship"
+    - "15+ years"
+    - "Director"
+    - "VP"
+    - "Chief"
+    - "Principal"
+
+  max_daily_applications: 25
+  min_match_score: 55  # Lowered since basic scoring is now smarter
+
+# --- AI Settings ---
+ai:
+  # Your actual model - change this to whatever `ollama list` shows
+  llm_model: "qwen3:4b"
+  # Fallback models to try if primary isn't found
+  fallback_models:
+    - "qwen2.5:3b"
+    - "qwen2:1.5b"
+    - "llama3.2:3b"
+    - "phi3:mini"
+    - "gemma2:2b"
+  embedding_model: "nomic-embed-text"
+  ollama_url: "http://localhost:11434"
+  temperature: 0.7
+  max_tokens: 1536  # Lower for 4B model to avoid OOM
+  # Thinking mode - qwen3 uses /think by default, disable for speed
+  disable_thinking: true
+
+# --- Email Outreach ---
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: "abettreddycyber@gmail.com"
+  sender_name: "Abett Reddy"
+  # Generate at: https://myaccount.google.com/apppasswords
+  app_password: "YOUR_APP_PASSWORD_HERE"
+  max_emails_per_day: 20
+  follow_up_days: 5
+  max_follow_ups: 2
+
+# --- Automation Settings ---
+automation:
+  headless: false
+  slow_mode: true
+  min_delay: 1.5
+  max_delay: 4.0
+  use_random_user_agent: true
+  randomize_typing_speed: true
+  screenshot_on_apply: true
+  screenshot_dir: "data/screenshots"
+
+# --- Tracker Settings ---
+tracker:
+  excel_path: "data/applications_tracker.xlsx"
+  autosave_interval: 5
+
+# --- Job Boards ---
+boards:
+  linkedin:
+    enabled: true
+    login_email: ""
+    login_password: ""
+  indeed:
+    enabled: true
+  glassdoor:
+    enabled: true
+  remoteok:
+    enabled: true
+  google_jobs:
+    enabled: true
+  builtin:
+    enabled: true
+  dice:
+    enabled: true
+  ziprecruiter:
+    enabled: true
+
+# --- ADHD Mode ---
+adhd_mode:
+  enabled: true
+  pomodoro_work_minutes: 25
+  pomodoro_break_minutes: 5
+  celebration_on_milestone: true
+  task_chunking: true
+  progress_notifications: true
