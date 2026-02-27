@@ -93,6 +93,8 @@ class JobScout:
         visa_cfg = self.cfg.get("visa", default={})
         self.visa_exclude_keywords = [kw.lower() for kw in visa_cfg.get("exclude_keywords", [])]
         self.visa_boost_keywords = [kw.lower() for kw in visa_cfg.get("boost_keywords", [])]
+        self.usa_only = visa_cfg.get("usa_only", True)
+        self.require_sponsorship_signal = visa_cfg.get("require_sponsorship_signal", False)
 
     def _setup_session(self):
         """Configure session with anti-detection headers."""
@@ -182,6 +184,35 @@ class JobScout:
 
         return job
 
+    def _is_usa_eligible_location(self, location: str) -> bool:
+        """Return True when a location appears to be US-based or US remote."""
+        if not location:
+            return True  # Keep unknowns; other filters still apply
+
+        loc = location.lower()
+        allow_terms = [
+            "united states", "u.s.", "usa", "remote",
+            "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+            "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+            "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana",
+            "maine", "maryland", "massachusetts", "michigan", "minnesota",
+            "mississippi", "missouri", "montana", "nebraska", "nevada",
+            "new hampshire", "new jersey", "new mexico", "new york", "north carolina",
+            "north dakota", "ohio", "oklahoma", "oregon", "pennsylvania",
+            "rhode island", "south carolina", "south dakota", "tennessee", "texas",
+            "utah", "vermont", "virginia", "washington", "west virginia",
+            "wisconsin", "wyoming", "district of columbia", "washington dc", "dc"
+        ]
+        block_terms = [
+            "canada", "india", "uk", "united kingdom", "germany", "france",
+            "australia", "singapore", "europe", "emea", "apac", "latin america"
+        ]
+
+        if any(term in loc for term in block_terms):
+            return False
+
+        return any(term in loc for term in allow_terms)
+
     # ================================================================
     # SEARCH ALL BOARDS
     # ================================================================
@@ -242,23 +273,36 @@ class JobScout:
 
         self._save_seen_ids()
 
-        # Apply visa filtering
-        visa_ok = []
+        # Apply eligibility filtering
+        eligible_jobs = []
         visa_blocked = 0
+        location_blocked = 0
+        sponsorship_unknown = 0
+
         for job in unique_jobs:
             job = self.check_visa_eligibility(job)
-            if not job.visa_blocked:
-                visa_ok.append(job)
-            else:
+            if job.visa_blocked:
                 visa_blocked += 1
+                continue
 
-        self.discovered_jobs = visa_ok
+            if self.usa_only and not self._is_usa_eligible_location(job.location):
+                location_blocked += 1
+                continue
 
-        console.print(f"\n[green]✅ Found {len(visa_ok)} eligible jobs[/green] "
+            if self.require_sponsorship_signal and not job.sponsors_visa:
+                sponsorship_unknown += 1
+                continue
+
+            eligible_jobs.append(job)
+
+        self.discovered_jobs = eligible_jobs
+
+        console.print(f"\n[green]✅ Found {len(eligible_jobs)} eligible jobs[/green] "
                       f"[dim]({len(all_jobs)} total, {len(all_jobs) - len(unique_jobs)} dupes, "
-                      f"{visa_blocked} blocked by visa filter)[/dim]")
+                      f"{visa_blocked} visa-blocked, {location_blocked} non-US, "
+                      f"{sponsorship_unknown} no sponsorship signal)[/dim]")
 
-        return visa_ok
+        return eligible_jobs
 
     # ================================================================
     # INDEED (using cloudscraper to bypass 403)

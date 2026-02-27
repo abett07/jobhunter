@@ -137,6 +137,8 @@ profile:
 visa:
   status: "F1 STEM OPT"
   require_sponsorship: true
+  usa_only: true
+  require_sponsorship_signal: false  # Set true if you only want explicit sponsorship mentions
   # Keywords that indicate jobs you CAN'T apply to
   # The system will auto-skip jobs containing these phrases
   exclude_keywords:
